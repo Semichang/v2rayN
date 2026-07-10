@@ -45,7 +45,7 @@
                 Style="{StaticResource DefButton}" />
         </StackPanel>
 
-        <TabControl HorizontalContentAlignment="Left">
+        <TabControl x:Name="tabSettings" HorizontalContentAlignment="Left">
             <TabItem Header="{x:Static resx:ResUI.TbSettingsCore}">
                 <ScrollViewer VerticalScrollBarVisibility="Visible">
                     <Grid Margin="{StaticResource Margin8}">
@@ -1487,6 +1487,98 @@
                         Margin="{StaticResource Margin8}"
                         Style="{StaticResource DefComboBox}" />
                 </Grid>
+            </TabItem>
+
+            <TabItem x:Name="tabAutoSelect" Header="Автоподбор">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="18">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="3" Margin="8,8,8,18" FontSize="18" FontWeight="SemiBold" Text="Правила автоматического выбора серверов" />
+
+                        <TextBlock Grid.Row="1" Margin="8" VerticalAlignment="Center" Text="Проверка активной группы, минут" />
+                        <TextBox x:Name="txtAutoSelectMonitorIntervalMinutes" Grid.Row="1" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Как часто проверять основной и резервные серверы. Допустимо: 1–60." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="2" Margin="8" VerticalAlignment="Center" Text="Полный повторный тест, минут" />
+                        <TextBox x:Name="txtAutoSelectFullRetestMinutes" Grid.Row="2" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="2" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Новый цикл поиска. Серверы в карантине не проверяются до успешного обновления подписки." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="3" Margin="8" VerticalAlignment="Center" Text="Минимум живых узлов в группе" />
+                        <TextBox x:Name="txtAutoSelectMinimumHealthyNodes" Grid.Row="3" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="3" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="При меньшем количестве запускается пересборка группы." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="4" Margin="8" VerticalAlignment="Center" Text="Максимальный ping, мс" />
+                        <TextBox x:Name="txtAutoSelectMaxPingMs" Grid.Row="4" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="4" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Узлы с большим ping используются только как запасной вариант." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="5" Margin="8" VerticalAlignment="Center" Text="Кандидатов для теста скорости" />
+                        <TextBox x:Name="txtAutoSelectCandidateCount" Grid.Row="5" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="5" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Сколько лучших по real ping серверов проверять реальной загрузкой." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="6" Margin="8" VerticalAlignment="Center" Text="Серверов в одном ping-пакете" />
+                        <TextBox x:Name="txtAutoSelectPingBatchSize" Grid.Row="6" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="6" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Рекомендуется 6–10. Малые пакеты не перегружают тестовый Xray." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="7" Margin="8" VerticalAlignment="Center" Text="Максимум серверов за один цикл" />
+                        <TextBox x:Name="txtAutoSelectMaxServersPerCycle" Grid.Row="7" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="7" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="При большой подписке проверяется только часть списка; следующий цикл продолжит с другого места." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="8" Margin="8" VerticalAlignment="Center" Text="Остановить поиск после живых узлов" />
+                        <TextBox x:Name="txtAutoSelectTargetReachableNodes" Grid.Row="8" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="8" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Как только найдено достаточно рабочих серверов, остальные в этом цикле не запускаются." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="9" Margin="8" VerticalAlignment="Center" Text="Количество резервных серверов" />
+                        <TextBox x:Name="txtAutoSelectReserveCount" Grid.Row="9" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="9" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Не считая основного. Например, 3 означает 1 основной + 3 резервных." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="10" Margin="8" VerticalAlignment="Center" Text="Вес скорости, %" />
+                        <TextBox x:Name="txtAutoSelectSpeedWeightPercent" Grid.Row="10" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="10" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Чем выше значение, тем важнее пропускная способность." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="11" Margin="8" VerticalAlignment="Center" Text="Вес ping, %" />
+                        <TextBox x:Name="txtAutoSelectPingWeightPercent" Grid.Row="11" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="11" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Чем выше значение, тем важнее низкая задержка." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="12" Margin="8" VerticalAlignment="Center" Text="Скрывать серверы в карантине" />
+                        <ToggleButton x:Name="togAutoSelectHideUnavailable" Grid.Row="12" Grid.Column="1" Margin="8" HorizontalAlignment="Left" />
+                        <TextBlock Grid.Row="12" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Не прошедшие повторный real ping серверы скрываются и больше не тестируются до успешного обновления подписки." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="13" Margin="8" VerticalAlignment="Center" Text="Тайм-аут прямой проверки, секунд" />
+                        <TextBox x:Name="txtAutoSelectDirectCheckTimeoutSeconds" Grid.Row="13" Grid.Column="1" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="13" Grid.Column="2" Margin="8" VerticalAlignment="Center" Text="Проверка выполняется без системного прокси и без VPN." TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="14" Margin="8" VerticalAlignment="Center" Text="Адрес прямой проверки" />
+                        <TextBox x:Name="txtAutoSelectDirectCheckUrl" Grid.Row="14" Grid.Column="1" Grid.ColumnSpan="2" Margin="8" Style="{StaticResource DefTextBox}" />
+
+                        <TextBlock Grid.Row="15" Margin="8" VerticalAlignment="Center" Text="Исключать из AUTO по regex" />
+                        <TextBox x:Name="txtAutoSelectExcludeRegex" Grid.Row="15" Grid.Column="1" Grid.ColumnSpan="2" Margin="8" Style="{StaticResource DefTextBox}" />
+                        <TextBlock Grid.Row="16" Grid.ColumnSpan="3" Margin="8,18,8,8" Foreground="#FF90A4AE" Text="По умолчанию исключаются RU/Russia/Россия, российский флаг, Москва, СПБ и адреса .ru. Карантин очищается только после успешного обновления подписки." TextWrapping="Wrap" />
+                    </Grid>
+                </ScrollViewer>
             </TabItem>
         </TabControl>
     </DockPanel>

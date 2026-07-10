@@ -74,6 +74,26 @@ public class OptionSettingViewModel : MyReactiveObject
     [Reactive] public string IPAPIUrl { get; set; }
     [Reactive] public string RootCertProvider { get; set; }
 
+    #region Smart Auto-Select
+
+    [Reactive] public int AutoSelectMonitorIntervalMinutes { get; set; }
+    [Reactive] public int AutoSelectFullRetestMinutes { get; set; }
+    [Reactive] public int AutoSelectMinimumHealthyNodes { get; set; }
+    [Reactive] public int AutoSelectMaxPingMs { get; set; }
+    [Reactive] public int AutoSelectCandidateCount { get; set; }
+    [Reactive] public int AutoSelectReserveCount { get; set; }
+    [Reactive] public int AutoSelectSpeedWeightPercent { get; set; }
+    [Reactive] public int AutoSelectPingWeightPercent { get; set; }
+    [Reactive] public bool AutoSelectHideUnavailable { get; set; }
+    [Reactive] public int AutoSelectDirectCheckTimeoutSeconds { get; set; }
+    [Reactive] public string AutoSelectDirectCheckUrl { get; set; }
+    [Reactive] public int AutoSelectPingBatchSize { get; set; }
+    [Reactive] public int AutoSelectMaxServersPerCycle { get; set; }
+    [Reactive] public int AutoSelectTargetReachableNodes { get; set; }
+    [Reactive] public string AutoSelectExcludeRegex { get; set; }
+
+    #endregion Smart Auto-Select
+
     #endregion UI
 
     #region UI visibility
@@ -215,6 +235,22 @@ public class OptionSettingViewModel : MyReactiveObject
         RoutingRulesSourceUrl = _config.ConstItem.RouteRulesTemplateSourceUrl;
         IPAPIUrl = _config.SpeedTestItem.IPAPIUrl;
         RootCertProvider = _config.GuiItem.RootCertProvider;
+
+        AutoSelectMonitorIntervalMinutes = _config.SpeedTestItem.AutoSelectMonitorIntervalMinutes;
+        AutoSelectFullRetestMinutes = _config.SpeedTestItem.AutoSelectFullRetestMinutes;
+        AutoSelectMinimumHealthyNodes = _config.SpeedTestItem.AutoSelectMinimumHealthyNodes;
+        AutoSelectMaxPingMs = _config.SpeedTestItem.AutoSelectMaxPingMs;
+        AutoSelectCandidateCount = _config.SpeedTestItem.AutoSelectCandidateCount;
+        AutoSelectReserveCount = _config.SpeedTestItem.AutoSelectReserveCount;
+        AutoSelectSpeedWeightPercent = (int)Math.Round(_config.SpeedTestItem.AutoSelectSpeedWeight * 100);
+        AutoSelectPingWeightPercent = (int)Math.Round(_config.SpeedTestItem.AutoSelectPingWeight * 100);
+        AutoSelectHideUnavailable = _config.SpeedTestItem.AutoSelectHideUnavailable;
+        AutoSelectDirectCheckTimeoutSeconds = _config.SpeedTestItem.AutoSelectDirectCheckTimeoutSeconds;
+        AutoSelectDirectCheckUrl = _config.SpeedTestItem.AutoSelectDirectCheckUrl;
+        AutoSelectPingBatchSize = _config.SpeedTestItem.AutoSelectPingBatchSize;
+        AutoSelectMaxServersPerCycle = _config.SpeedTestItem.AutoSelectMaxServersPerCycle;
+        AutoSelectTargetReachableNodes = _config.SpeedTestItem.AutoSelectTargetReachableNodes;
+        AutoSelectExcludeRegex = _config.SpeedTestItem.AutoSelectExcludeRegex;
 
         #endregion UI
 
@@ -405,6 +441,29 @@ public class OptionSettingViewModel : MyReactiveObject
         _config.ConstItem.RouteRulesTemplateSourceUrl = RoutingRulesSourceUrl;
         _config.SpeedTestItem.IPAPIUrl = IPAPIUrl;
         _config.GuiItem.RootCertProvider = RootCertProvider;
+
+        _config.SpeedTestItem.AutoSelectMonitorIntervalMinutes = Math.Clamp(AutoSelectMonitorIntervalMinutes, 1, 60);
+        _config.SpeedTestItem.AutoSelectFullRetestMinutes = Math.Clamp(AutoSelectFullRetestMinutes, 10, 1_440);
+        _config.SpeedTestItem.AutoSelectMinimumHealthyNodes = Math.Clamp(AutoSelectMinimumHealthyNodes, 1, 20);
+        _config.SpeedTestItem.AutoSelectMaxPingMs = Math.Clamp(AutoSelectMaxPingMs, 50, 10_000);
+        _config.SpeedTestItem.AutoSelectCandidateCount = Math.Clamp(AutoSelectCandidateCount, 1, 50);
+        _config.SpeedTestItem.AutoSelectReserveCount = Math.Clamp(AutoSelectReserveCount, 0, 19);
+        var autoSpeedWeight = Math.Clamp(AutoSelectSpeedWeightPercent, 0, 100);
+        var autoPingWeight = Math.Clamp(AutoSelectPingWeightPercent, 0, 100);
+        if (autoSpeedWeight + autoPingWeight <= 0)
+        {
+            autoSpeedWeight = 75;
+            autoPingWeight = 25;
+        }
+        _config.SpeedTestItem.AutoSelectSpeedWeight = autoSpeedWeight / 100d;
+        _config.SpeedTestItem.AutoSelectPingWeight = autoPingWeight / 100d;
+        _config.SpeedTestItem.AutoSelectHideUnavailable = AutoSelectHideUnavailable;
+        _config.SpeedTestItem.AutoSelectDirectCheckTimeoutSeconds = Math.Clamp(AutoSelectDirectCheckTimeoutSeconds, 5, 60);
+        _config.SpeedTestItem.AutoSelectDirectCheckUrl = AutoSelectDirectCheckUrl?.TrimEx() ?? string.Empty;
+        _config.SpeedTestItem.AutoSelectPingBatchSize = Math.Clamp(AutoSelectPingBatchSize, 1, 20);
+        _config.SpeedTestItem.AutoSelectMaxServersPerCycle = Math.Clamp(AutoSelectMaxServersPerCycle, 20, 1_000);
+        _config.SpeedTestItem.AutoSelectTargetReachableNodes = Math.Clamp(AutoSelectTargetReachableNodes, 2, 50);
+        _config.SpeedTestItem.AutoSelectExcludeRegex = AutoSelectExcludeRegex?.TrimEx() ?? string.Empty;
 
         //systemProxy
         _config.SystemProxyItem.SystemProxyExceptions = SystemProxyExceptions;

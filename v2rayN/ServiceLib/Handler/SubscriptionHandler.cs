@@ -13,6 +13,9 @@ public static class SubscriptionHandler
             return;
         }
 
+        await PrepareAutoSelectForSubscriptionUpdate(config);
+        AppEvents.SubscriptionUpdateStarted.Publish();
+
         var successCount = 0;
         foreach (var item in subItem)
         {
@@ -54,7 +57,48 @@ public static class SubscriptionHandler
             }
         }
 
-        await updateFunc?.Invoke(successCount > 0, $"{ResUI.MsgUpdateSubscriptionEnd}");
+        var updateSucceeded = successCount > 0;
+        await updateFunc?.Invoke(updateSucceeded, $"{ResUI.MsgUpdateSubscriptionEnd}");
+        AppEvents.SubscriptionUpdateCompleted.Publish(updateSucceeded);
+    }
+
+    private static async Task PrepareAutoSelectForSubscriptionUpdate(Config config)
+    {
+        if (!config.SpeedTestItem.AutoSelectEnabled)
+        {
+            return;
+        }
+
+        var current = await AppManager.Instance.GetProfileItem(config.IndexId);
+        var autoRemarks = config.SpeedTestItem.AutoSelectGroupRemarks;
+        var isAutoGroup = current is not null
+            && current.ConfigType == EConfigType.PolicyGroup
+            && (current.Remarks == autoRemarks || current.Remarks == "[AUTO] Speed + ping reserve");
+
+        if (!isAutoGroup)
+        {
+            return;
+        }
+
+        ProfileItem? restoreItem = null;
+        var restoreId = config.SpeedTestItem.AutoSelectPreviousManualIndexId;
+        if (restoreId.IsNotEmpty())
+        {
+            restoreItem = await AppManager.Instance.GetProfileItem(restoreId);
+        }
+
+        if (restoreItem is null || restoreItem.ConfigType.IsComplexType())
+        {
+            var childIds = Utils.String2List(current!.GetProtocolExtra().ChildItems) ?? [];
+            restoreItem = (await AppManager.Instance.GetProfileItemsOrderedByIndexIds(childIds))
+                .FirstOrDefault(item => !item.ConfigType.IsComplexType());
+        }
+
+        if (restoreItem is not null && !restoreItem.ConfigType.IsComplexType())
+        {
+            await ConfigHandler.SetDefaultServerIndex(config, restoreItem.IndexId);
+            await ConfigHandler.SaveConfig(config);
+        }
     }
 
     private static bool IsValidSubscription(SubItem item, string subId)

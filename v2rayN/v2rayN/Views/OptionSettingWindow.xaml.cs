@@ -6,9 +6,17 @@ public partial class OptionSettingWindow
 {
     private static Config _config;
 
-    public OptionSettingWindow()
+    public OptionSettingWindow() : this(false)
+    {
+    }
+
+    public OptionSettingWindow(bool openAutoSelectTab)
     {
         InitializeComponent();
+        if (openAutoSelectTab)
+        {
+            tabSettings.SelectedItem = tabAutoSelect;
+        }
 
         Owner = Application.Current.MainWindow;
         _config = AppManager.Instance.Config;
@@ -119,6 +127,22 @@ public partial class OptionSettingWindow
             this.Bind(ViewModel, vm => vm.RoutingRulesSourceUrl, v => v.cmbRoutingRulesSourceUrl.Text).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.IPAPIUrl, v => v.cmbIPAPIUrl.Text).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.RootCertProvider, v => v.cmbRootCertificateProvider.Text).DisposeWith(disposables);
+
+            this.Bind(ViewModel, vm => vm.AutoSelectMonitorIntervalMinutes, v => v.txtAutoSelectMonitorIntervalMinutes.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectFullRetestMinutes, v => v.txtAutoSelectFullRetestMinutes.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectMinimumHealthyNodes, v => v.txtAutoSelectMinimumHealthyNodes.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectMaxPingMs, v => v.txtAutoSelectMaxPingMs.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectCandidateCount, v => v.txtAutoSelectCandidateCount.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectReserveCount, v => v.txtAutoSelectReserveCount.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectSpeedWeightPercent, v => v.txtAutoSelectSpeedWeightPercent.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectPingWeightPercent, v => v.txtAutoSelectPingWeightPercent.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectHideUnavailable, v => v.togAutoSelectHideUnavailable.IsChecked).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectDirectCheckTimeoutSeconds, v => v.txtAutoSelectDirectCheckTimeoutSeconds.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectDirectCheckUrl, v => v.txtAutoSelectDirectCheckUrl.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectPingBatchSize, v => v.txtAutoSelectPingBatchSize.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectMaxServersPerCycle, v => v.txtAutoSelectMaxServersPerCycle.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectTargetReachableNodes, v => v.txtAutoSelectTargetReachableNodes.Text).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.AutoSelectExcludeRegex, v => v.txtAutoSelectExcludeRegex.Text).DisposeWith(disposables);
 
             this.Bind(ViewModel, vm => vm.NotProxyLocalAddress, v => v.tognotProxyLocalAddress.IsChecked).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.SystemProxyAdvancedProtocol, v => v.cmbsystemProxyAdvancedProtocol.Text).DisposeWith(disposables);

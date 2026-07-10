@@ -161,6 +161,30 @@ public class SpeedTestItem
     public string UdpTestTarget { get; set; }
     public int? SpeedTestPageSize { get; set; }
     public int? SpeedTestDelayInterval { get; set; }
+    public int AutoSelectMaxPingMs { get; set; } = 800;
+    public int AutoSelectCandidateCount { get; set; } = 10;
+    public int AutoSelectReserveCount { get; set; } = 3;
+    public double AutoSelectSpeedWeight { get; set; } = 0.75;
+    public double AutoSelectPingWeight { get; set; } = 0.25;
+    public bool AutoSelectSetGroupAsDefault { get; set; } = true;
+    public string AutoSelectGroupRemarks { get; set; } = "[AUTO] Speed + ping reserve";
+    public bool AutoSelectMonitorEnabled { get; set; } = true;
+    public bool AutoSelectEnabled { get; set; } = false;
+    public string AutoSelectPreviousManualIndexId { get; set; } = string.Empty;
+    public int AutoSelectMonitorIntervalMinutes { get; set; } = 5;
+    public int AutoSelectMinimumHealthyNodes { get; set; } = 2;
+    public int AutoSelectFullRetestMinutes { get; set; } = 60;
+    public bool AutoSelectHideUnavailable { get; set; } = true;
+    public string AutoSelectDirectCheckUrl { get; set; } = "https://www.msftconnecttest.com/connecttest.txt";
+    public int AutoSelectDirectCheckTimeoutSeconds { get; set; } = 15;
+    public int AutoSelectDirectCheckBytes { get; set; } = 2_000_000;
+    public int AutoSelectPingBatchSize { get; set; } = 8;
+    public int AutoSelectMaxServersPerCycle { get; set; } = 160;
+    public int AutoSelectTargetReachableNodes { get; set; } = 12;
+    public int AutoSelectScanCursor { get; set; }
+    public List<string> AutoSelectQuarantinedIds { get; set; } = [];
+    public string AutoSelectExcludeRegex { get; set; } =
+        @"(?i)(?:🇷🇺|\bRU\b|\bRUS\b|\bRF\b|\bРФ\b|\bRUSSIA\b|\bRUSSIAN\b|\bРОССИЯ\b|\bРОССИЙСК(?:ИЙ|АЯ|ИЕ)?\b|\bMOSCOW\b|\bМОСКВА\b|\bMSK\b|\bМСК\b|\bSPB\b|\bСПБ\b|\.RU\b)";
 }
 
 [Serializable]
